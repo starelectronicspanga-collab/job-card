@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star International - Executive ID (Bar Code Edition)</title>
+    <style>
+        :root { --main-red: #cc0000; --text-black: #1a1a1a; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; padding: 10px; }
+        
+        .executive-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 330px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Red Star Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 280px;
+            color: rgba(204, 0, 0, 0.04); 
+            z-index: -1;
+            user-select: none;
+        }
+
+        .top-line { background: var(--main-red); height: 8px; width: 100%; }
+        .header { padding: 25px 0 10px; }
+        .header h2 { margin: 0; font-size: 20px; letter-spacing: 3px; font-weight: 900; color: var(--text-black); }
+        .small-logo { color: var(--main-red); font-size: 30px; margin-bottom: 5px; }
+
+        .info-section { padding: 15px 20px; }
+        .name { font-size: 26px; margin: 0; color: var(--text-black); font-weight: 800; border-bottom: 2px solid var(--main-red); display: inline-block; padding-bottom: 5px; }
+        
+        .job-title { color: #333; font-size: 16px; font-weight: 700; display: block; margin-top: 15px;}
+        .sub-title { color: var(--main-red); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-top: 4px; display: block; }
+
+        /* Black Bar Code Section */
+        .barcode-area {
+            margin: 20px auto 10px;
+            padding: 10px;
+            background: white;
+            display: inline-block;
+        }
+
+        .barcode-lines {
+            display: flex;
+            align-items: flex-end;
+            height: 40px;
+            gap: 2px;
+        }
+
+        .barcode-lines div { background: black; width: 2px; height: 100%; }
+        .barcode-lines div.thin { width: 1px; }
+        .barcode-lines div.thick { width: 4px; }
+        .barcode-num { font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold; margin-top: 5px; letter-spacing: 2px; }
+
+        .address-box {
+            margin: 15px 0;
+            font-size: 10px;
+            color: #555;
+            line-height: 1.4;
+            padding: 0 20px;
+        }
+        .address-box b { color: var(--main-red); display: block; margin-bottom: 2px; }
+
+        .footer {
+            background: #fafafa;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            font-size: 11px;
+        }
+        .footer b { color: var(--text-black); font-size: 13px; display: block; margin-top: 2px; }
+        .stamp { font-size: 10px; font-weight: 900; color: var(--main-red); letter-spacing: 2px; margin-bottom: 10px; display: block; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .executive-card { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="executive-card">
+        <div class="top-line"></div>
+        <div class="watermark">★</div>
+
+        <div class="header">
+            <div class="small-logo">★</div>
+            <h2>STAR INTERNATIONAL</h2>
+        </div>
+
+        <div class="info-section">
+            <h1 class="name">Shakeel Ahmad</h1>
+            <div style="margin-top: 5px;">
+                <span class="job-title">Product Catalog Manager</span>
+                <span class="sub-title">SEO & SOCIAL MEDIA LEAD</span>
+            </div>
+
+            <!-- Black Bar Code Design -->
+            <div class="barcode-area">
+                <div class="barcode-lines">
+                    <div class="thick"></div><div class="thin"></div><div class="thick"></div><div></div><div class="thin"></div><div class="thick"></div><div></div><div class="thin"></div><div class="thick"></div><div class="thin"></div><div class="thick"></div><div></div><div class="thin"></div><div class="thick"></div><div></div><div class="thick"></div><div class="thin"></div><div class="thick"></div>
+                </div>
+                <div class="barcode-num">03007297178</div>
+            </div>
+
+            <span class="stamp">OFFICIAL VERIFIED</span>
+
+            <div class="address-box">
+                <b>OFFICE ADDRESS</b>
+                Plot No 10. Jhang Rd, Ayub Colony, Faisalabad, Punjab, Pakistan.
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="text-align: left;">
+                <span>EMP NO:</span>
+                <b>03007297178</b>
+            </div>
+            <div style="text-align: right;">
+                <span>JOINED:</span>
+                <b>25-09-2024</b>
+            </div>
+        </div>
+
+        <div style="font-size: 8px; color: #ccc; padding: 5px 0;">Developed by Shakeel Ahmad</div>
+    </div>
+
+</body>
+</html>
